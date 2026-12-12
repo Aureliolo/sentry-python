@@ -436,6 +436,9 @@ def _normalize_data(data: "Any", unpack: bool = True) -> "Any":
             logger.warning("Could not convert pydantic data to JSON: %s", e)
             return data if isinstance(data, (int, float, bool, str)) else str(data)
 
+    if data is None:
+        return None
+
     if isinstance(data, list):
         if unpack and len(data) == 1:
             return _normalize_data(data[0], unpack=unpack)  # remove empty dimensions
